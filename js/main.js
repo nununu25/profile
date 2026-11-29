@@ -8,7 +8,11 @@ function answer() {
     const question = document.getElementById("question").value;
     let message = "「" + question + "」ですね。";
     if (question === "趣味は？") {
-        message = "ゲームと散歩です。";
+        message = "TRPGと読書です。";
+    } else if (question === "好きな食べ物は？") {
+        message = "三色団子です。";
+    } else if (question === "出身は？") {
+        message = "愛知です。";
     } else {
         message = "その質問には、まだ答えられません。";
     }    
