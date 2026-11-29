@@ -7,12 +7,16 @@ function greet() {
 function answer() {
     const question = document.getElementById("question").value;
     let message = "「" + question + "」ですね。";
-    if (question === "趣味は？") {
+    if (question.includes("趣味") || question.includes("好きなこと") || question.includes("休みの日")) {
         message = "TRPGと読書です。";
-    } else if (question === "好きな食べ物は？") {
+    } else if (question.includes("食べ物") && question.includes("嫌い")) {
+        message = "豆腐が苦手です。";
+    } else if (question.includes("食べ物") || question.includes("お菓子")) {
         message = "三色団子です。";
-    } else if (question === "出身は？") {
+    } else if (question.includes("出身")) {
         message = "愛知です。";
+    } else if (question.includes("好き")) {
+        message = "ねこが好きです。";
     } else {
         message = "その質問には、まだ答えられません。";
     }    
