@@ -36,7 +36,7 @@ function answer() {
         message = "うさぎが好きです。";
     } else {
         message = "その質問には、まだ答えられません。";
-        //replyBox.classList.add("unknown");
+        replyBox.classList.add("unknown");
     }
     replyBox.textContent = message;
 }
