@@ -7,6 +7,10 @@ const musicWords = ["好きな曲", "好きな音楽", "好きな歌"];
 const singerWords = ["アイドル", "歌手"];
 const bookWords = ["おすすめの本", "本"];
 const gameWords = ["好きなゲーム", "ゲーム"];
+const hobbyRule = { words: hobbyWords, reply: "ゲームと散歩です。" };
+console.log(hobbyRule);
+console.log(hobbyRule.reply);
+console.log(hobbyRule.words);
 
 function greet() {
     const name = document.getElementById("guest-name").value;
@@ -35,7 +39,9 @@ function answer() {
     const question = document.getElementById("question").value;
     let message = "";
     let who = "bot";
-    if (hasWord(question, pictureWords)) {
+    if (hasWord(question, hobbyRule.words)) {
+        message = hobbyRule.reply;
+    } else if (hasWord(question, pictureWords)) {
         message = "家で飼っている、ミニチュアダックスフンドの「くるみ」です。";
     } else if (hasWord(question, TRPGWords)) {
         message = "好きなTRPGシナリオはレプリカントの葬列です。";
