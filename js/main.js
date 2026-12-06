@@ -1,8 +1,12 @@
 console.log("main.js を読み込みました");
 
-const hobbyWords = ["趣味", "好きなこと", "休みの日"];
-const foodWords = ["食べ物", "ごはん"];
-const hometownWords = ["出身", "どこから"];
+const pictureWords = ["写真の犬", "犬の名前", "この犬"];
+const TRPGWords = ["好きなTRPG", "好きなシナリオ", "TRPG","シナリオ"];
+const foodWords = ["好きな食べ物", "好きなお菓子", "食べたい"];
+const musicWords = ["好きな曲", "好きな音楽", "好きな歌"];
+const singerWords = ["アイドル", "歌手"];
+const bookWords = ["おすすめの本", "本"];
+const gameWords = ["好きなゲーム", "ゲーム"];
 
 function greet() {
     const name = document.getElementById("guest-name").value;
@@ -24,16 +28,20 @@ function answer() {
     const replyBox = document.getElementById("reply");
     replyBox.classList.remove("unknown");
     let message = "";
-    if (hasWord(question, hobbyWords)) {
-        message = "TRPGと読書です。";
-    } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
-        message = "豆腐が苦手です。";
+    if (hasWord(question, pictureWords)) {
+        message = "家で飼っている、ミニチュアダックスフンドの「くるみ」です。";
+    } else if (hasWord(question, TRPGWords)) {
+        message = "好きなTRPGシナリオはレプリカントの葬列です。";
     } else if (hasWord(question, foodWords)) {
         message = "三色団子です。";
-    } else if (hasWord(question, hometownWords)) {
-        message = "愛知です。";
-    } else if (question.includes("好き")) {
-        message = "うさぎが好きです。";
+    } else if (hasWord(question, musicWords)) {
+        message = "「原因は自分にある。」の「美しい人」です。";
+    } else if (hasWord(question, singerWords)) {
+        message = "「原因は自分にある。」です。";
+    } else if (hasWord(question, bookWords)) {
+        message = "江戸川乱歩の「怪人二十面相」です";
+    } else if (hasWord(question, gameWords)) {
+        message = "最近は「ハートピアスローライフ」にハマっています";
     } else {
         message = "その質問には、まだ答えられません。";
         replyBox.classList.add("unknown");
