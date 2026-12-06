@@ -46,5 +46,9 @@ function answer() {
         message = "その質問には、まだ答えられません。";
         replyBox.classList.add("unknown");
     }
-    replyBox.textContent = message;
+    replyBox.textContent = "月：" + message;
+    const bubble = document.createElement("p");
+    bubble.textContent = message;
+    bubble.classList.add("bubble");
+    document.getElementById("log").appendChild(bubble);
 }
