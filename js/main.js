@@ -23,11 +23,18 @@ function hasWord(question, words) {
     return false;
 }
 
+// 吹き出しの部品を作る
+function addMessage(text, who) {
+    const bubble = document.createElement("p");
+    bubble.textContent = text;
+    bubble.className = "bubble " + who;
+    document.getElementById("log").appendChild(bubble);
+}
+
 function answer() {
     const question = document.getElementById("question").value;
-    const replyBox = document.getElementById("reply");
-    replyBox.classList.remove("unknown");
     let message = "";
+    let who = "bot";
     if (hasWord(question, pictureWords)) {
         message = "家で飼っている、ミニチュアダックスフンドの「くるみ」です。";
     } else if (hasWord(question, TRPGWords)) {
@@ -44,11 +51,8 @@ function answer() {
         message = "最近は「ハートピアスローライフ」にハマっています";
     } else {
         message = "その質問には、まだ答えられません。";
-        replyBox.classList.add("unknown");
+        who = "bot unknown";
     }
-    replyBox.textContent = "月：" + message;
-    const bubble = document.createElement("p");
-    bubble.textContent = message;
-    bubble.classList.add("bubble");
-    document.getElementById("log").appendChild(bubble);
+    addMessage(question, "user");
+    addMessage(message, who);
 }
