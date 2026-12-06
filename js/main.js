@@ -7,7 +7,14 @@ const musicWords = ["好きな曲", "好きな音楽", "好きな歌"];
 const singerWords = ["アイドル", "歌手"];
 const bookWords = ["おすすめの本", "本"];
 const gameWords = ["好きなゲーム", "ゲーム"];
-const hobbyRule = { words: hobbyWords, reply: "ゲームと散歩です。" };
+const rules = [
+    { words: ["嫌いな食べ物", "苦手な食べ物"], reply: "豆腐が苦手です。" },
+    { words: hobbyWords, reply: "読書です。" },
+    { words: foodWords, reply: "三色団子です。" },
+    { words: hometownWords, reply: "愛知です。" },
+    { words: ["誕生日"], reply: "７月です。" },
+    { words: ["好き"], reply: "うさぎが好きです。" }
+];
 console.log(hobbyRule);
 console.log(hobbyRule.reply);
 console.log(hobbyRule.words);
@@ -35,30 +42,22 @@ function addMessage(text, who) {
     document.getElementById("log").appendChild(bubble);
 }
 
+function findReply(question) {
+    for (const rule of rules) {
+        if (hasWord(question, rule.words)) {
+            return rule.reply;
+        }
+    }
+    return "";
+}
+
 function answer() {
     const question = document.getElementById("question").value;
-    let message = "";
-    let who = "bot";
-    if (hasWord(question, hobbyRule.words)) {
-        message = hobbyRule.reply;
-    } else if (hasWord(question, pictureWords)) {
-        message = "家で飼っている、ミニチュアダックスフンドの「くるみ」です。";
-    } else if (hasWord(question, TRPGWords)) {
-        message = "好きなTRPGシナリオはレプリカントの葬列です。";
-    } else if (hasWord(question, foodWords)) {
-        message = "三色団子です。";
-    } else if (hasWord(question, musicWords)) {
-        message = "「原因は自分にある。」の「美しい人」です。";
-    } else if (hasWord(question, singerWords)) {
-        message = "「原因は自分にある。」です。";
-    } else if (hasWord(question, bookWords)) {
-        message = "江戸川乱歩の「怪人二十面相」です";
-    } else if (hasWord(question, gameWords)) {
-        message = "最近は「ハートピアスローライフ」にハマっています";
-    } else {
-        message = "その質問には、まだ答えられません。";
-        who = "bot unknown";
-    }
     addMessage(question, "user");
-    addMessage(message, who);
+    const message = findReply(question);
+    if (message === "") {
+        addMessage("その質問には、まだ答えられません。", "bot unknown");
+    } else {
+        addMessage(message, "bot");
+    }
 }
