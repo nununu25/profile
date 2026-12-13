@@ -35,6 +35,8 @@ function addMessage(text, who) {
     bubble.textContent = text;
     bubble.className = "bubble " + who;
     document.getElementById("log").appendChild(bubble);
+    const log = document.getElementById("log");
+    log.scrollTop = log.scrollHeight;
 }
 
 function findReply(question) {
