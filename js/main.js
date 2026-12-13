@@ -89,5 +89,11 @@ for (const favorite of favorites) {
     document.getElementById("recommend").appendChild(card);
 }
 
-document.getElementById("ask-button").addEventListener("click", answer);
+function send(event) {
+    event.preventDefault();
+    answer();
+    document.getElementById("question").value = "";
+}
+ 
+document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("greet-button").addEventListener("click", greet);
