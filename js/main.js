@@ -89,11 +89,18 @@ for (const favorite of favorites) {
     document.getElementById("recommend").appendChild(card);
 }
 
+function showLength() {
+    const question = document.getElementById("question").value;
+    document.getElementById("char-count").textContent = question.length + "文字";
+}
+
 function send(event) {
     event.preventDefault();
     answer();
     document.getElementById("question").value = "";
+    showLength();
 }
  
 document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("greet-button").addEventListener("click", greet);
+document.getElementById("question").addEventListener("input", showLength);
