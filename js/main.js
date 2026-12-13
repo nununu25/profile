@@ -88,3 +88,6 @@ for (const favorite of favorites) {
 
     document.getElementById("recommend").appendChild(card);
 }
+
+document.getElementById("ask-button").addEventListener("click", answer);
+document.getElementById("greet-button").addEventListener("click", greet);

@@ -82,6 +82,10 @@ nav {
     flex-wrap: wrap;
 }
 
+.unknown {
+    color: gray;
+}
+
 @media (max-width: 600px) {
     header {
         flex-direction: column;
@@ -93,4 +97,37 @@ nav {
 img {
     max-width: 100%;
     height: auto;
+}
+
+.bubble {
+    width: fit-content;
+    max-width: 70%;
+    padding: 8px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 12px;
+}
+ 
+.bubble.user {
+    margin-left: auto;
+    background-color: #dbe8ff;
+}
+ 
+.bubble.bot {
+    background-color: #ffffff;
+}
+
+.card {
+    width: 180px;
+
+    display: inline-block;
+    vertical-align: top;
+
+    background-color: white;
+    border: 2px solid #bfe8ff;
+    border-radius: 20px;
+
+    padding: 15px;
+    margin: 10px;
+
+    box-shadow: 0 4px 12px rgba(100, 180, 255, 0.15);
 }
