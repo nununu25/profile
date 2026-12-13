@@ -9,15 +9,10 @@ const bookWords = ["おすすめの本", "本"];
 const gameWords = ["好きなゲーム", "ゲーム"];
 const rules = [
     { words: ["嫌いな食べ物", "苦手な食べ物"], reply: "豆腐が苦手です。" },
-    { words: hobbyWords, reply: "読書です。" },
     { words: foodWords, reply: "三色団子です。" },
-    { words: hometownWords, reply: "愛知です。" },
     { words: ["誕生日"], reply: "７月です。" },
     { words: ["好き"], reply: "うさぎが好きです。" }
 ];
-console.log(hobbyRule);
-console.log(hobbyRule.reply);
-console.log(hobbyRule.words);
 
 function greet() {
     const name = document.getElementById("guest-name").value;
@@ -71,3 +66,25 @@ const weather = {
     }
 };
 console.log(weather.daily.temperature_2m_max[0]);
+
+const favorites = [
+    { name: "TRPG", comment: "自分の作ったキャラでゲームをできるのが楽しい" },
+    { name: "イラスト", comment: "自分の好きなものを作ることができる" },
+    { name: "読書", comment: "新たな知識や表現に出会える" },
+];
+
+for (const favorite of favorites) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = favorite.name;
+
+    const comment = document.createElement("p");
+    comment.textContent = favorite.comment;
+
+    card.appendChild(title);
+    card.appendChild(comment);
+
+    document.getElementById("recommend").appendChild(card);
+}
