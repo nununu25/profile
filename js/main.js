@@ -69,27 +69,57 @@ const weather = {
 };
 console.log(weather.daily.temperature_2m_max[0]);
 
+// 本を読みたい人が読みたい本の名前をいれると、本を見つけてくれるアプリ
+const library = {
+    q: "検索キーワード",
+    numFound: 0,
+    docs: []
+};
+
+
 const favorites = [
     { name: "TRPG", comment: "自分の作ったキャラでゲームをできるのが楽しい" },
     { name: "イラスト", comment: "自分の好きなものを作ることができる" },
     { name: "読書", comment: "新たな知識や表現に出会える" },
 ];
 
-for (const favorite of favorites) {
-    const card = document.createElement("div");
-    card.className = "card";
+// ① 入力欄に書かれている言葉を取得する。
+// ② 表示されているカードを一度すべて消す。
+// ③ favoritesの中から、名前か一言に入力された言葉が含まれているものを探す。
+// ④ 条件に合ったカードを画面に表示する。
+// ⑤ 入力欄が空の場合は、すべてのカードを表示する。
+function showFavorites() {
+    // 入力欄の言葉を受け取る
+    const word = document.getElementById("filter-word").value;
 
-    const title = document.createElement("h3");
-    title.textContent = favorite.name;
+    // カード一覧を一度空にする
+    document.getElementById("recommend").textContent = "";
 
-    const comment = document.createElement("p");
-    comment.textContent = favorite.comment;
+    // おすすめを1つずつ取り出す
+    for (const favorite of favorites) {
 
-    card.appendChild(title);
-    card.appendChild(comment);
+        // 名前か一言に入力した言葉が含まれているか調べる
+        if (favorite.name.includes(word) || favorite.comment.includes(word)) {
 
-    document.getElementById("recommend").appendChild(card);
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const title = document.createElement("h3");
+            title.textContent = favorite.name;
+
+            const comment = document.createElement("p");
+            comment.textContent = favorite.comment;
+
+            card.appendChild(title);
+            card.appendChild(comment);
+
+            document.getElementById("recommend").appendChild(card);
+        }
+    }
 }
+ 
+showFavorites();
+
 
 let count = 0;
 
@@ -117,3 +147,4 @@ document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("greet-button").addEventListener("click", greet);
 document.getElementById("question").addEventListener("input", showLength);
 document.getElementById("clear-button").addEventListener("click", clearLog);
+document.getElementById("filter-word").addEventListener("input", showFavorites);
